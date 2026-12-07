@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cream">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIVERE — Discover more. Live more.</title>
+  <meta name="description" content="VIVERE is a Cyprus-based platform for discovering and booking local experiences, workshops, places and things to do.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-scroll-theme>
+
+<!-- @sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-leafmark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 38c1-6 2.5-11 4.5-15"/>
+      <path d="M21.5 23C12 22 9.5 12 13 5c8.5 3 12 11 8.5 18z"/><path d="M21.5 23 15 10"/>
+      <path d="M22.5 20.5C25 12 32 8.5 38 10.5c-1.5 8.5-9 12.5-15.5 10z"/><path d="M22.5 20.5 33 13"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+    <symbol id="i-star-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path style="fill: var(--heart-fill, none); transition: fill .25s" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c.6-3.4 3-5.3 6-5.3s5.4 1.9 6 5.3"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.4.2 4 1.8 4.5 4.6"/></symbol>
+    <symbol id="i-nature" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V13"/><path d="M16 22c-6 0-9-4-9-9 5 0 9 3 9 9zM16 18c5 0 8-3.5 8-8-4.5 0-8 3-8 8z"/><path d="M16 13c-2-3-2-6 0-9 2 3 2 6 0 9z"/></symbol>
+    <symbol id="i-sea" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 12c2.2-2 4.4-2 6.5 0s4.4 2 6.5 0 4.4-2 6.5 0 4.4 2 6.5 0M3 18c2.2-2 4.4-2 6.5 0s4.4 2 6.5 0 4.4-2 6.5 0 4.4 2 6.5 0M3 24c2.2-2 4.4-2 6.5 0s4.4 2 6.5 0 4.4-2 6.5 0 4.4 2 6.5 0"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 15h2.5a3 3 0 0 1 0 6H22.5M4 29h21"/><path d="M12 9c0-2 2-2 2-4M17 9c0-2 2-2 2-4"/></symbol>
+    <symbol id="i-vase" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4h10M12 4v4c-4 2-6 6-6 10 0 6 4 10 10 10s10-4 10-10c0-4-2-8-6-10V4"/><path d="M7.5 16h17M7 21h18"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 27 12 9l6 10 3-5 9 13z"/><path d="m9.5 13.5 2.5 2 2-2"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M8 22a8 8 0 0 1 16 0M3 26h26M16 6v4M6.5 11.5l2.6 2.6M25.5 11.5l-2.6 2.6M2.5 20h3M26.5 20h3"/></symbol>
+    <symbol id="i-grape" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h12l-1 8a5 5 0 0 1-10 0z"/><path d="M16 17v10M11 28h10"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8M14 3.5c.4 2.6 2.3 4.4 5 4.6"/></symbol>
+    <symbol id="i-pinterest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="m10.5 20.3 2.2-9M9.3 14.3c-1.5-2.8.6-6 3.4-6 2.6 0 4 1.8 3.7 4.2-.3 2.4-1.7 3.8-3.3 3.6-1-.1-1.4-.8-1.2-1.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 158C52 120 58 92 62 58"/>
+      <path d="M62 58c-14-4-22-16-20-30 10 2 18 10 20 20M62 58c12-6 20-18 18-32-10 4-16 12-18 22M62 58c-4-12-2-26 6-36 6 10 6 24-6 36"/>
+      <path d="M62 58c-10 4-22 2-30-6M62 58c10 4 22 4 32-4"/>
+      <path d="M54 100c-14-6-26-4-34 4 12 6 24 4 34-4zM54 100l-24 3M50 122c12-8 24-8 34-2-10 8-22 8-34 2zM50 122l26-1"/>
+    </symbol>
+    <!-- olive branch, line art -->
+    <symbol id="i-branch" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 214C50 170 92 120 212 10"/>
+      <g id="lf"><path d="M0 0C10-9 32-10 46 0 32 9 10 9 0 0z"/><path d="M2 0h40"/></g>
+      <use href="#lf" transform="translate(38 180) rotate(-80)"/>
+      <use href="#lf" transform="translate(44 174) rotate(10)"/>
+      <use href="#lf" transform="translate(76 140) rotate(-95)"/>
+      <use href="#lf" transform="translate(84 132) rotate(-5)"/>
+      <use href="#lf" transform="translate(116 100) rotate(-100)"/>
+      <use href="#lf" transform="translate(124 92) rotate(-15)"/>
+      <use href="#lf" transform="translate(156 62) rotate(-105)"/>
+      <use href="#lf" transform="translate(164 54) rotate(-25)"/>
+      <use href="#lf" transform="translate(196 25) rotate(-60) scale(.8)"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-column" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28h24M6 24h20M5 9h22L16 3z"/><path d="M8 12v10M13 12v10M19 12v10M24 12v10"/></symbol>
+    <symbol id="i-binoc" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="5"/><circle cx="23" cy="21" r="5"/><path d="M14 20c1-1.2 3-1.2 4 0M5 18l3-10h4l1 8M27 18l-3-10h-4l-1 8"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c.8 6.5 4.5 10.2 11 11-6.5.8-10.2 4.5-11 11-.8-6.5-4.5-10.2-11-11 6.5-.8 10.2-4.5 11-11z"/><path d="M26 23c.3 2 1.4 3.1 3.4 3.4-2 .3-3.1 1.4-3.4 3.4-.3-2-1.4-3.1-3.4-3.4 2-.3 3.1-1.4 3.4-3.4z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6.5c2.5-2 5.5-2 8-1V19c-2.5-1-5.5-1-8 1-2.5-2-5.5-2-8-1z"/><path d="M12 6.5V20"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-4 3.8-6.2 7.5-6.2s6.7 2.2 7.5 6.2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6v5.5c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.3"/><circle cx="6.5" cy="12" r="2.3"/><circle cx="17.5" cy="18.5" r="2.3"/><path d="m8.6 10.8 6.8-4M8.6 13.2l6.8 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4.5l8 6.5V20h-5.5v-5h-5v5H4z"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v3a1.8 1.8 0 0 0 0 3.6v3H4v-3a1.8 1.8 0 0 0 0-3.6z"/><path d="M14 8v1.5M14 12v1M14 15.5V16"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4.5H6v15h8M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.8" r="1.6"/><path d="M5 8.5c4.5 1 9.5 1 14 0M12 9.5V14l-3 6.5M12 14l3 6.5"/></symbol>
+    <symbol id="i-falls" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h7.5c1 0 1.5.6 1.5 1.5v4"/><path d="M8 9v6M11 11v7M14 9.5v5.5M17 11v4"/><path d="M3 20.5c2-1.2 4-1.2 6 0s4 1.2 6 0 4-1.2 6 0"/><path d="M14 5.5h7"/></symbol>
+    <symbol id="i-picnic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h17"/><path d="M6 10 4 20M18 10l2 10M8.5 10 7.5 15M15.5 10l1 5"/><path d="M5 15h14"/><path d="M9 6.5c1-1.8 2-2.6 3-2.6s2 .8 3 2.6"/></symbol>
+    <symbol id="i-season" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  </defs>
+</svg>
+<!-- /@sprite -->
+<!-- @nav -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="logo" aria-label="VIVERE home">
+      <span class="logo__word">vivere</span>
+      <svg class="logo__leaf" aria-hidden="true"><use href="#i-leafmark"/></svg>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="stories.html">Stories</a>
+      <a href="gems.html">Hidden gems</a>
+      <a href="nature.html">Nature</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav__actions">
+      <a href="login.html?mode=register&amp;role=host" class="nav__host" data-host-link>Become a host</a>
+      <a href="login.html" class="btn btn--ghost btn--sm" data-account>Log in</a>
+      <a href="explore.html" class="btn btn--primary btn--sm nav__explore">Explore <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="ico"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a href="gems.html">Hidden gems</a>
+    <a href="nature.html">Nature</a>
+    <a href="about.html">About</a>
+    <a href="login.html?mode=register&amp;role=host" data-host-link>Become a host</a>
+    <a href="login.html" class="btn btn--primary" data-account>Log in</a>
+  </div>
+</header>
+<!-- /@nav -->
+
+<main id="main">
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="top" data-theme="cream">
+  <img class="hero__bg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Best_Paphos_sunset_-_panoramio.jpg/1920px-Best_Paphos_sunset_-_panoramio.jpg" crossorigin="anonymous" alt="" fetchpriority="high">
+  <canvas class="hero__water" aria-hidden="true"></canvas>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <svg class="hero__branch hero__branch--l" aria-hidden="true"><use href="#i-branch"/></svg>
+
+  <div class="hero__content">
+    <svg class="hero__leaf" aria-hidden="true"><use href="#i-leafmark"/></svg>
+    <h1 class="hero__title"><span class="sr-only">VIVERE</span><span aria-hidden="true">vivere</span></h1>
+    <p class="hero__tag">Discover more. Live more.</p>
+    <p class="hero__lead">Unique experiences, hidden gems and beautiful moments, from the pine forests of Troodos to the coves of Paphos.</p>
+
+    <form class="search" role="search" id="hero-search">
+      <label class="search__field">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <span class="sr-only">What would you like to do?</span>
+        <input type="search" name="q" placeholder="What would you like to do?" autocomplete="off">
+      </label>
+      <span class="search__divider" aria-hidden="true"></span>
+      <label class="search__field search__field--where">
+        <svg class="ico"><use href="#i-pin"/></svg>
+        <span class="sr-only">Where</span>
+        <select name="where">
+          <option value="">Anywhere in Cyprus</option>
+          <option>Paphos</option><option>Limassol</option><option>Larnaca</option>
+          <option>Nicosia</option><option>Ayia Napa</option><option>Troodos</option>
+        </select>
+      </label>
+      <button class="search__go" type="submit" aria-label="Search experiences"><svg class="ico"><use href="#i-arrow"/></svg></button>
+    </form>
+
+    <ul class="hero__chips" aria-label="Popular searches">
+      <li><button type="button" data-q="sunset">Sunset sailing</button></li>
+      <li><button type="button" data-q="workshop">Workshops</button></li>
+      <li><button type="button" data-q="waterfall">Waterfalls</button></li>
+      <li><button type="button" data-q="hike">Hiking</button></li>
+      <li><button type="button" data-q="wine">Wine tasting</button></li>
+    </ul>
+  </div>
+
+  <p class="hero__note script" aria-hidden="true">Find your<br>&nbsp;next experience<br>&nbsp;&nbsp;&nbsp;in Cyprus <span>♡</span></p>
+
+  <svg class="hero__line" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M-20 120C180 90 300 220 520 230S860 120 1000 150s230 150 460 110" />
+  </svg>
+  <svg class="wave wave--bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70C170 20 330 10 520 48s360 60 560 22 280-46 360-30V120H0z"/>
+  </svg>
+</section>
+
+<!-- ========== CATEGORIES ========== -->
+<section class="cats section" id="categories" data-theme="cream">
+  <svg class="deco-branch deco-branch--r" aria-hidden="true"><use href="#i-branch"/></svg>
+  <div class="container cats__grid">
+    <div class="cats__intro reveal">
+      <p class="eyebrow">Explore by vibe</p>
+      <h2 class="display">More than plans.<br><em>Memories.</em></h2>
+      <p class="lead">Explore unique activities, local makers and quiet corners across Cyprus. Each one is hosted by people who love where they live.</p>
+      <a href="explore.html" class="btn btn--primary">Start exploring <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <div class="rail-ctrl">
+        <button class="round-btn" data-rail="prev" aria-label="Previous categories"><svg class="ico"><use href="#i-arrow-l"/></svg></button>
+        <button class="round-btn" data-rail="next" aria-label="Next categories"><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+
+    <ul class="cat-rail" id="cat-rail">
+      <li><a class="cat-card" href="explore.html?cat=nature" style="--r:-3deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Forest_road_in_Troodos_Mountains%2C_Cyprus.jpg/960px-Forest_road_in_Troodos_Mountains%2C_Cyprus.jpg" alt="Pine forest road in the Troodos mountains" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-nature"/></svg><span><strong>Nature</strong><small>Breathe deeper</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=sea" style="--r:2deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Petra_tou_romiou_3.jpg/960px-Petra_tou_romiou_3.jpg" alt="Calm blue cove at Petra tou Romiou" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-sea"/></svg><span><strong>Sea</strong><small>Feel the waves</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=food" style="--r:-1.5deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Omodos%2C_Cyprus_%287%29.jpg/960px-Omodos%2C_Cyprus_%287%29.jpg" alt="Café terraces with umbrellas in Omodos village square" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-cup"/></svg><span><strong>Cafés &amp; Food</strong><small>Taste the local life</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=workshop" style="--r:3deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Omodos%2C_Cyprus_%2810%29.jpg/960px-Omodos%2C_Cyprus_%2810%29.jpg" alt="Handmade lace hanging in a stone village lane" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-vase"/></svg><span><strong>Workshops</strong><small>Get creative</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=adventure" style="--r:-2.5deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Natural_Bridge_Cape_Greco.jpg/960px-Natural_Bridge_Cape_Greco.jpg" alt="The natural rock bridge at Cape Greco" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-mountain"/></svg><span><strong>Adventure</strong><small>Go further</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=wellness" style="--r:1.5deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Sunset_in_Paphos%2C_Cyprus.jpg/960px-Sunset_in_Paphos%2C_Cyprus.jpg" alt="Golden sunset over rock pools on the Paphos coast" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-sun"/></svg><span><strong>Wellness</strong><small>Slow down</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=food" style="--r:-2deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Zenon_Winery_Vineyards_3.jpg/960px-Zenon_Winery_Vineyards_3.jpg" alt="Terraced vineyards on a green hillside" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-grape"/></svg><span><strong>Wine</strong><small>Sip the hills</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=culture" style="--r:2.5deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lagoudera_Kirche_Panagia_tou_Arakou_2.jpg/960px-Lagoudera_Kirche_Panagia_tou_Arakou_2.jpg" alt="The barn-roofed church of Panagia tou Araka in Lagoudera" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-column"/></svg><span><strong>Culture</strong><small>Old stones, living stories</small></span></span>
+      </a></li>
+      <li><a class="cat-card" href="explore.html?cat=hobby" style="--r:-1.5deg">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Larnaca_Salt_Lake%2C_Cyprus%2C_view_towards_mountains%2C_flamingos.jpg/960px-Larnaca_Salt_Lake%2C_Cyprus%2C_view_towards_mountains%2C_flamingos.jpg" alt="Flamingos on the Larnaca Salt Lake" loading="lazy">
+        <span class="cat-card__label"><svg class="ico-lg"><use href="#i-binoc"/></svg><span><strong>Hobbies</strong><small>Try something new</small></span></span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== FEATURED ========== -->
+<section class="featured section" id="featured" data-theme="cream">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Handpicked this week</p>
+        <h2 class="display display--md">Featured experiences</h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter experiences">
+        <button class="tab is-active" data-filter="all" aria-pressed="true">All</button>
+        <button class="tab" data-filter="nature" aria-pressed="false">Nature</button>
+        <button class="tab" data-filter="sea" aria-pressed="false">Sea</button>
+        <button class="tab" data-filter="food" aria-pressed="false">Food &amp; wine</button>
+        <button class="tab" data-filter="workshop" aria-pressed="false">Workshops</button>
+        <button class="tab" data-filter="culture" aria-pressed="false">Culture</button>
+        <button class="tab" data-filter="hobby" aria-pressed="false">Hobbies</button>
+        <button class="tab" data-filter="adventure" aria-pressed="false">Adventure</button>
+        <button class="tab" data-filter="wellness" aria-pressed="false">Wellness</button>
+      </div>
+    </div>
+        <div class="exp-grid" id="exp-grid"></div>
+    <div class="see-all"><a href="explore.html" id="see-all" class="btn btn--outline">See all experiences <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ========== EXPLORE CYPRUS ========== -->
+<section class="places section" id="places" data-theme="cream">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Explore Cyprus</p>
+      <h2 class="display display--md">Six corners, <em>endless stories</em></h2>
+      <p class="lead">Every region has its own rhythm. Pick a place and see what's happening there.</p>
+    </div>
+    <div class="places__grid reveal">
+      <a href="explore.html?where=Paphos" class="place place--tall">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Paphos_sunset_%285205889487%29.jpg/1280px-Paphos_sunset_%285205889487%29.jpg" alt="Paphos lighthouse at sunset" loading="lazy">
+        <span class="place__txt"><strong>Paphos</strong><small>Myths, mosaics &amp; sunsets</small></span>
+      </a>
+      <a href="explore.html?where=Limassol" class="place">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Limassol_old_town_street.jpg/960px-Limassol_old_town_street.jpg" alt="Stone lane in Limassol old town" loading="lazy">
+        <span class="place__txt"><strong>Limassol</strong><small>Old town &amp; wine villages</small></span>
+      </a>
+      <a href="explore.html?where=Larnaca" class="place">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Lefkara-View.jpg/960px-Lefkara-View.jpg" alt="Terracotta rooftops of Lefkara village" loading="lazy">
+        <span class="place__txt"><strong>Larnaca</strong><small>Lace, silver &amp; salt lakes</small></span>
+      </a>
+      <a href="explore.html?where=Troodos" class="place place--wide">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/04_Cyprus_landscape_-_Pedoulas_or_Pedhoulas_village_in_Cyprus_-_countryside_landscape_-_Zypern_Landschaft.jpg/1280px-04_Cyprus_landscape_-_Pedoulas_or_Pedhoulas_village_in_Cyprus_-_countryside_landscape_-_Zypern_Landschaft.jpg" alt="Pedoulas village in a green Troodos valley" loading="lazy">
+        <span class="place__txt"><strong>Troodos</strong><small>Pines, monasteries &amp; mountain air</small></span>
+      </a>
+      <a href="explore.html?where=Nicosia" class="place">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Izgled-Umbrelas_over_Nicosia-2.jpg/960px-Izgled-Umbrelas_over_Nicosia-2.jpg" alt="Colourful umbrellas strung above a Nicosia street" loading="lazy">
+        <span class="place__txt"><strong>Nicosia</strong><small>Cafés &amp; creative corners</small></span>
+      </a>
+      <a href="explore.html?where=Ayia%20Napa" class="place">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Cabo_Greco%2C_Chipre%2C_2021-12-12%2C_DD_16-18_HDR.jpg/960px-Cabo_Greco%2C_Chipre%2C_2021-12-12%2C_DD_16-18_HDR.jpg" alt="Turquoise water and cliffs at Cape Greco" loading="lazy">
+        <span class="place__txt"><strong>Ayia Napa</strong><small>Sea caves &amp; clear water</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STORIES & HIDDEN GEMS ========== -->
+<section class="section" id="stories" data-theme="cream" style="padding-top:0">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Stories from the island</p>
+        <h2 class="display display--md">Caf&eacute;s with a past, <em>secret corners</em></h2>
+        <p class="lead" style="margin-top:.6rem">A coffee house that has survived seventy years of history, a gorge where the sky turns into a line, a village still weaving its grandmothers&rsquo; patterns.</p>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a href="stories.html" class="btn btn--outline">All stories <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="gems.html" class="btn btn--primary"><svg class="ico"><use href="#i-gem"/></svg> Hidden gems map</a>
+      </div>
+    </div>
+    <div class="story-grid" id="home-stories"></div>
+  </div>
+</section>
+
+<!-- ========== A LITTLE MORE LIFE (event) ========== -->
+<section class="life" data-theme="cafe">
+  <svg class="wave wave--top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v40c-160 40-340 64-560 30S480 10 300 30 80 70 0 56z"/></svg>
+  <img class="life__bg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Cyprus_2010-04-14_01.JPG/1920px-Cyprus_2010-04-14_01.JPG" alt="" loading="lazy">
+  <div class="life__shade" aria-hidden="true"></div>
+  <div class="container life__inner">
+    <div class="life__text reveal">
+      <h2 class="display display--light">A little more life,<br><em>every day.</em></h2>
+      <a href="explore.html" class="btn btn--outline-light">Explore events <svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <a href="explore.html?q=wine" class="event-card reveal" aria-label="Wine and Art Evening, Limassol old town, Saturday 12 December">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Limassol_old_town_street.jpg/500px-Limassol_old_town_street.jpg" alt="" loading="lazy">
+      <span class="event-card__body">
+        <span class="event-card__tag">This weekend</span>
+        <strong>Wine &amp; Art Evening</strong>
+        <span class="meta"><svg class="ico"><use href="#i-pin"/></svg> Limassol old town</span>
+        <span class="meta"><svg class="ico"><use href="#i-cal"/></svg> Sat, Dec 12 · 18:30</span>
+      </span>
+      <svg class="ico event-card__go"><use href="#i-arrow"/></svg>
+    </a>
+  </div>
+  <svg class="wave wave--bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60c200-40 380-50 600-20s420 50 600 10 200-30 240-20V120H0z"/></svg>
+</section>
+
+<!-- ========== THE VIVERE JOURNEY ========== -->
+<section class="journey" id="journey">
+  <div class="container journey__intro reveal" data-theme="forest">
+    <p class="eyebrow">The VIVERE journey</p>
+    <h2 class="display display--md">From pine forests to the sea,<br><em>from village cafés to mountain silence.</em></h2>
+    <p class="script journey__script">keep scrolling, the island changes with you</p>
+  </div>
+
+  <ol class="chapters">
+    <!-- 01 Forest -->
+    <li class="chapter" data-theme="forest">
+      <div class="container chapter__grid">
+        <div class="chapter__text reveal">
+          <p class="chapter__num"><span>01</span> Forest <i>·</i> Discover</p>
+          <h3 class="display display--md">Breathe deeper<br><em>under the pines.</em></h3>
+          <p class="lead">Start somewhere green. Guided forest walks, herb foraging with village grandmothers and quiet trails where the only sound is the wind in the Aleppo pines.</p>
+          <ul class="mini-list">
+            <li><a href="experience.html?id=5">Forest bathing in Troodos <span>from €25</span></a></li>
+            <li><a href="experience.html?id=15">Wild herb walk in Akamas <span>from €20</span></a></li>
+          </ul>
+          <a href="explore.html?cat=nature" class="btn btn--primary">Discover nature <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a href="nature.html" class="btn btn--outline">Waterfalls &amp; picnic spots</a>
+        </div>
+        <div class="chapter__media reveal">
+          <figure class="frame frame--arch">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Eastern_side_of_Troodos_Mountains%2C_Cyprus_01.jpg/1280px-Eastern_side_of_Troodos_Mountains%2C_Cyprus_01.jpg" alt="Pine-covered slopes of the Troodos mountains" loading="lazy">
+          </figure>
+          <figure class="frame frame--float" style="--r:4deg">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Rocky_coast_of_Akamas_Peninsula%2C_Cyprus_03.jpg/960px-Rocky_coast_of_Akamas_Peninsula%2C_Cyprus_03.jpg" alt="Pine tree above the rocky Akamas coastline" loading="lazy">
+            <figcaption class="script">Akamas, early morning</figcaption>
+          </figure>
+        </div>
+      </div>
+    </li>
+
+    <!-- 02 Sea -->
+    <li class="chapter chapter--flip" data-theme="sea">
+      <div class="container chapter__grid">
+        <div class="chapter__text reveal">
+          <p class="chapter__num"><span>02</span> Sea <i>·</i> Explore</p>
+          <h3 class="display display--md">Follow the water<br><em>to somewhere new.</em></h3>
+          <p class="lead">Kayak into sea caves, sail at golden hour, snorkel in the Blue Lagoon. The Mediterranean here is clear, warm and full of small adventures.</p>
+          <ul class="mini-list">
+            <li><a href="experience.html?id=3">Sea caves by kayak, Cape Greco <span>from €45</span></a></li>
+            <li><a href="experience.html?id=7">Blue Lagoon snorkel trip <span>from €38</span></a></li>
+          </ul>
+          <a href="explore.html?cat=sea" class="btn btn--primary">Explore the sea <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chapter__media reveal">
+          <figure class="frame frame--soft">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Island_in_Blue_Lagoon%2C_Akamas_Peninsula%2C_Cyprus.jpg/1280px-Island_in_Blue_Lagoon%2C_Akamas_Peninsula%2C_Cyprus.jpg" alt="Small island in the turquoise Blue Lagoon, Akamas" loading="lazy">
+          </figure>
+          <figure class="frame frame--float frame--left" style="--r:-4deg">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Petra_tou_romiou_3.jpg/960px-Petra_tou_romiou_3.jpg" alt="Rocks at Petra tou Romiou in calm blue water" loading="lazy">
+            <figcaption class="script">Aphrodite's Rock</figcaption>
+          </figure>
+        </div>
+      </div>
+    </li>
+
+    <!-- 03 Cafés -->
+    <li class="chapter" data-theme="cafe">
+      <div class="container chapter__grid">
+        <div class="chapter__text reveal">
+          <p class="chapter__num"><span>03</span> Cafés <i>·</i> Connect</p>
+          <h3 class="display display--md">Pull up a chair.<br><em>Stay a while.</em></h3>
+          <p class="lead">Village squares, slow coffee, warm halloumi and long tables. Cook with a local family, learn lace-making in Lefkara or join a supper club in old Limassol.</p>
+          <ul class="mini-list">
+            <li><a href="experience.html?id=16">Cypriot kitchen with a local family <span>from €42</span></a></li>
+            <li><a href="experience.html?id=2">Lefkara lace for beginners <span>from €35</span></a></li>
+          </ul>
+          <a href="explore.html?cat=food" class="btn btn--primary">Find your table <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chapter__media reveal">
+          <figure class="frame frame--tile">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Omodos%2C_Cyprus_%281%29.jpg/1280px-Omodos%2C_Cyprus_%281%29.jpg" alt="Shaded stone courtyard café in Omodos" loading="lazy">
+          </figure>
+          <figure class="frame frame--float" style="--r:3deg">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Grilled_haloumi_cheese_in_Cyprus.JPG/960px-Grilled_haloumi_cheese_in_Cyprus.JPG" alt="Grilled halloumi on a plate" loading="lazy">
+            <figcaption class="script">halloumi, still warm</figcaption>
+          </figure>
+        </div>
+      </div>
+    </li>
+
+    <!-- 04 Mountains -->
+    <li class="chapter chapter--flip" data-theme="mountain">
+      <div class="container chapter__grid">
+        <div class="chapter__text reveal">
+          <p class="chapter__num"><span>04</span> Mountains <i>·</i> Escape</p>
+          <h3 class="display display--md">Go a little higher.<br><em>Hear yourself think.</em></h3>
+          <p class="lead">Misty ridges, stone villages and trails that end at waterfalls. Hike to Caledonia, stay in a mountain guesthouse or watch the sunrise from Olympos.</p>
+          <ul class="mini-list">
+            <li><a href="experience.html?id=10">Caledonia waterfall trail <span>from €28</span></a></li>
+            <li><a href="experience.html?id=8">Sunrise yoga in Kakopetria <span>from €18</span></a></li>
+          </ul>
+          <a href="explore.html?cat=adventure" class="btn btn--primary">Plan an escape <svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chapter__media reveal">
+          <figure class="frame frame--arch">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Eastern_side_of_Troodos_Mountains%2C_Cyprus_02.jpg/1280px-Eastern_side_of_Troodos_Mountains%2C_Cyprus_02.jpg" alt="Layered forested ridges in the Troodos mountains" loading="lazy">
+          </figure>
+          <figure class="frame frame--float frame--left" style="--r:-3deg">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Palea_Kakopetria_20180404_img_11.jpg/960px-Palea_Kakopetria_20180404_img_11.jpg" alt="Old stone houses and balconies in Kakopetria" loading="lazy">
+            <figcaption class="script">old Kakopetria</figcaption>
+          </figure>
+        </div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ========== FOR PROVIDERS ========== -->
+<section class="hosts section" id="hosts" data-theme="mountain">
+  <div class="container">
+    <div class="hosts__panel reveal">
+      <div class="hosts__text">
+        <p class="script hosts__script">There's more to life<br>&nbsp;&nbsp;than the usual…</p>
+        <h2 class="display display--light display--md">Share your corner of Cyprus</h2>
+        <p>Run a pottery studio, a family taverna, a sailing boat or a yoga deck? List your experience on VIVERE and reach people looking for something real.</p>
+        <ul class="ticks">
+          <li><svg class="ico"><use href="#i-check"/></svg> Free to list, simple booking tools</li>
+          <li><svg class="ico"><use href="#i-check"/></svg> Manage availability and requests in one place</li>
+          <li><svg class="ico"><use href="#i-check"/></svg> A community that values local and handmade</li>
+        </ul>
+        <a href="login.html?mode=register&amp;role=host" class="btn btn--cream">Become a host <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <svg class="hosts__flower" aria-hidden="true"><use href="#i-flower"/></svg>
+      <div class="hosts__img">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Lefkara-houses.jpg/1280px-Lefkara-houses.jpg" alt="Stone houses with blue shutters and flowering oleander in Lefkara" loading="lazy">
+      </div>
+    </div>
+
+    <div class="why reveal">
+      <h2 class="why__title"><span>Why VIVERE?</span></h2>
+      <ul class="why__list">
+        <li><span class="why__ico"><svg class="ico"><use href="#i-heart"/></svg></span><strong>Curated experiences</strong><small>Handpicked, never generic</small></li>
+        <li><span class="why__ico"><svg class="ico"><use href="#i-users"/></svg></span><strong>Local community</strong><small>Meet the people behind it</small></li>
+        <li><span class="why__ico"><svg class="ico"><use href="#i-star-o"/></svg></span><strong>Support local</strong><small>Your booking stays on the island</small></li>
+        <li><span class="why__ico"><svg class="ico"><use href="#i-leafmark"/></svg></span><strong>Live more</strong><small>Make memories, not plans</small></li>
+      </ul>
+      <p class="script why__note">A little more<br>&nbsp;&nbsp;life, every day ♡</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="footer" data-theme="mountain">
+  <svg class="wave wave--top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v50c-180 40-360 50-560 20S500 20 320 40 90 80 0 60z"/></svg>
+  <img class="footer__bg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Troodos_Mountains_from_Mt_Tripylos%2C_Cyprus.jpg/1920px-Troodos_Mountains_from_Mt_Tripylos%2C_Cyprus.jpg" alt="" loading="lazy">
+  <div class="footer__shade" aria-hidden="true"></div>
+  <div class="container footer__inner">
+    <div class="footer__motto">
+      <svg class="ico-lg" aria-hidden="true"><use href="#i-leafmark"/></svg>
+      <p>VIVERE — Discover more. Live more.</p>
+    </div>
+    <div class="footer__row">
+      <a href="index.html" class="logo logo--footer" aria-label="VIVERE home"><span class="logo__word">vivere</span><svg class="logo__leaf" aria-hidden="true"><use href="#i-leafmark"/></svg></a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="explore.html">Explore</a><a href="stories.html">Stories</a><a href="gems.html">Hidden gems</a><a href="nature.html">Nature</a><a href="about.html">About</a><a href="about.html#hosts">For hosts</a><a href="about.html#contact">Contact</a>
+      </nav>
+      <div class="footer__social">
+        <a href="#" aria-label="VIVERE on Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+        <a href="#" aria-label="VIVERE on TikTok"><svg class="ico"><use href="#i-tiktok"/></svg></a>
+        <a href="#" aria-label="VIVERE on Pinterest"><svg class="ico"><use href="#i-pinterest"/></svg></a>
+      </div>
+      <form class="newsletter" id="newsletter">
+        <label for="nl-email" class="sr-only">Email address</label>
+        <input id="nl-email" type="email" placeholder="Join our newsletter" required>
+        <button type="submit" aria-label="Subscribe"><svg class="ico"><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+    <p class="newsletter__msg" id="nl-msg" aria-live="polite"></p>
+    <div class="footer__legal">
+      <span>© 2026 VIVERE · Made in Cyprus · A student prototype: bookings and accounts stay in your browser</span>
+      <span><a href="legal.html#privacy">Privacy</a> · <a href="legal.html#terms">Terms</a> · <a href="legal.html#cookies">Cookies</a> · <a href="credits.html">Photo credits</a></span>
+    </div>
+  </div>
+</footer>
+<!-- /@footer -->
+
+<script src="js/data.js"></script>
+<script src="js/data-extra.js"></script>
+<script src="js/places.js"></script>
+<script src="js/stories.js"></script>
+<script src="js/store.js"></script>
+<script src="js/common.js"></script>
+<script src="js/main.js"></script>
+<script src="js/hero-water.js"></script>
+</body>
+</html>
