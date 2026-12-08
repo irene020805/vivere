@@ -17,7 +17,7 @@
     return `<article class="card trip">
       <img src="${e ? e.img || V.CAT_IMG[e.cat] : ''}" alt="">
       <div>${V.dash.status(b.status)}
-        <h3>${e ? `<a href="experience.html?id=${e.id}">${V.esc(e.title)}</a>` : 'Experience no longer listed'}</h3>
+        <h2>${e ? `<a href="experience.html?id=${e.id}">${V.esc(e.title)}</a>` : 'Experience no longer listed'}</h2>
         <p><span><svg class="ico"><use href="#i-cal"/></svg>${V.fmtLong(b.date)} · ${b.time}</span>
           <span><svg class="ico"><use href="#i-users"/></svg>${b.guests} ${b.guests === 1 ? 'guest' : 'guests'}</span>
           <span><svg class="ico"><use href="#i-ticket"/></svg>${b.ref}</span><span>€${b.total}</span></p>

@@ -24,18 +24,18 @@
   box.innerHTML = `
     <h1 id="auth-title" tabindex="-1"></h1><p id="auth-sub"></p>
     <div class="seg" role="tablist" aria-label="Log in or register">
-      <button role="tab" id="t-login" aria-controls="f-login">Log in</button>
-      <button role="tab" id="t-register" aria-controls="f-register">Create account</button>
+      <button role="tab" id="t-login" aria-controls="p-login">Log in</button>
+      <button role="tab" id="t-register" aria-controls="p-register">Create account</button>
     </div>
 
-    <form id="f-login" role="tabpanel" aria-labelledby="t-login" novalidate>
+    <div role="tabpanel" id="p-login" aria-labelledby="t-login"><form id="f-login" novalidate>
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
       <p class="form-error" id="login-err" role="alert"></p>
       <button class="btn btn--primary btn--block" type="submit">Log in <svg class="ico"><use href="#i-arrow"/></svg></button>
-    </form>
+    </form></div>
 
-    <form id="f-register" role="tabpanel" aria-labelledby="t-register" novalidate>
+    <div role="tabpanel" id="p-register" aria-labelledby="t-register"><form id="f-register" novalidate>
       <fieldset class="role-pick"><legend>I want to…</legend>
         <label><input type="radio" name="role" value="guest" ${role === 'guest' ? 'checked' : ''}><strong>Book experiences</strong>Guest account</label>
         <label><input type="radio" name="role" value="host" ${role === 'host' ? 'checked' : ''}><strong>Host experiences</strong>Host account</label>
@@ -47,7 +47,7 @@
       <label class="check-line"><input type="checkbox" name="agree" required><span>I agree to the <a class="link-btn" href="legal.html#terms" target="_blank">terms</a> and <a class="link-btn" href="legal.html#privacy" target="_blank">privacy notice</a>.</span></label>
       <p class="form-error" id="reg-err" role="alert"></p>
       <button class="btn btn--primary btn--block" type="submit">Create account <svg class="ico"><use href="#i-arrow"/></svg></button>
-    </form>
+    </form></div>
 
     <div class="divider">or try a demo account</div>
     <div class="demo-btns">${DEMO.map(([id, t, d]) => `<button type="button" data-demo="${id}"><span class="avatar avatar--sm" aria-hidden="true">${t[0]}</span>
@@ -59,7 +59,9 @@
     mode = m;
     document.getElementById('t-login').setAttribute('aria-selected', m === 'login');
     document.getElementById('t-register').setAttribute('aria-selected', m === 'register');
-    fL.hidden = m !== 'login'; fR.hidden = m !== 'register';
+    fL.parentElement.hidden = m !== 'login'; fR.parentElement.hidden = m !== 'register';
+    document.getElementById('t-login').tabIndex = m === 'login' ? 0 : -1;
+    document.getElementById('t-register').tabIndex = m === 'register' ? 0 : -1;
     document.getElementById('auth-title').textContent = m === 'login' ? 'Welcome back' : 'Join VIVERE';
     document.getElementById('auth-sub').textContent = m === 'login' ? 'Log in to see your trips and saved experiences.' : 'Create an account to book, save and review, or to list your own experiences.';
     document.title = (m === 'login' ? 'Log in' : 'Create an account') + ' — VIVERE';

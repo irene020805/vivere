@@ -21,7 +21,7 @@
   V.dash.tabs = (nav, onShow) => {
     const btns = [...nav.querySelectorAll('[data-tab]')];
     const show = (id, focus) => {
-      btns.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+      btns.forEach(b => b.dataset.tab === id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
       document.querySelectorAll('[data-panel]').forEach(p => (p.hidden = p.dataset.panel !== id));
       history.replaceState(null, '', '#' + id);
       onShow && onShow(id);

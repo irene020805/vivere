@@ -294,7 +294,17 @@
   drawer.querySelector('.filters__close').addEventListener('click', () => setDrawer(false));
   $('#apply').addEventListener('click', () => setDrawer(false));
   $('.filters__scrim').addEventListener('click', () => setDrawer(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('filters-open')) setDrawer(false); });
+  addEventListener('keydown', e => {
+    if (!document.body.classList.contains('filters-open')) return;
+    if (e.key === 'Escape') return setDrawer(false);
+    if (e.key !== 'Tab') return;
+    // keep keyboard focus inside the open drawer
+    const f = [...drawer.querySelectorAll('button, input, select, a[href]')].filter(el => !el.disabled && el.offsetParent);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (!drawer.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+  });
 
   /* ---------- Go ---------- */
   readURL();

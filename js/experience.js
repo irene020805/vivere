@@ -185,8 +185,8 @@
   const drawDates = () => {
     datesEl.innerHTML = avail.slice(0, showAll ? 16 : 8).map(iso => {
       const d = new Date(iso + 'T12:00:00');
-      return `<button type="button" class="date-btn" data-date="${iso}" aria-pressed="${iso === date}" aria-label="${V.fmtLong(iso)}">
-        ${V.DAY[d.getDay()]}<strong>${d.getDate()}</strong>${V.MON[d.getMonth()]}</button>`;
+      return `<button type="button" class="date-btn" data-date="${iso}" aria-pressed="${iso === date}">
+        ${V.DAY[d.getDay()]} <strong>${d.getDate()}</strong> ${V.MON[d.getMonth()]}</button>`;
     }).join('');
   };
   drawDates();

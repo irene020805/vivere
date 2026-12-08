@@ -68,7 +68,7 @@ document.documentElement.classList.add('js');
   V.fmtLong = iso => { const d = new Date(iso + 'T12:00:00'); return `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`; };
   V.fmtShort = iso => { const d = new Date(iso + 'T12:00:00'); return `${d.getDate()} ${MON[d.getMonth()]}`; };
   V.DAY = DAY; V.MON = MON;
-  V.starsHTML = r => `<span class="stars" aria-label="${r} out of 5 stars">${[1, 2, 3, 4, 5].map(i =>
+  V.starsHTML = r => `<span class="stars" role="img" aria-label="${r} out of 5 stars">${[1, 2, 3, 4, 5].map(i =>
     `<svg class="ico" aria-hidden="true"><use href="#${i <= Math.round(r) ? 'i-star' : 'i-star-o'}"/></svg>`).join('')}</span>`;
   V.initial = name => (name || '?').trim().charAt(0).toUpperCase();
   V.catLabel = id => (V.CATEGORIES.find(c => c.id === id) || {}).label || id;

@@ -357,8 +357,8 @@ body[data-solid-nav] main { padding-top: 5.2rem; }
 .dash__nav { display: grid; gap: .2rem; }
 .dash__nav button, .dash__nav a { display: flex; align-items: center; gap: .7rem; padding: .7rem .9rem; border-radius: 12px; border: 0; background: none; text-align: left; color: var(--muted); font-size: .96rem; transition: background .25s, color .25s; white-space: nowrap; }
 .dash__nav button:hover, .dash__nav a:hover { background: rgba(52, 59, 53, .05); color: var(--charcoal); }
-.dash__nav [aria-selected="true"] { background: var(--charcoal); color: var(--cream); }
-.dash__nav [aria-selected="true"]:hover { background: var(--charcoal); color: var(--cream); }
+.dash__nav [aria-current="true"] { background: var(--charcoal); color: var(--cream); }
+.dash__nav [aria-current="true"]:hover { background: var(--charcoal); color: var(--cream); }
 .dash__nav .count-badge { margin-left: auto; }
 .dash__main h1 { font-family: var(--f-display); font-weight: 500; font-size: clamp(2.2rem, 4vw, 3rem); line-height: 1.05; }
 .dash__main h2 { font-family: var(--f-display); font-weight: 500; font-size: 1.8rem; margin: 2.4rem 0 1rem; }
@@ -395,8 +395,8 @@ body[data-solid-nav] main { padding-top: 5.2rem; }
 .empty .btn { margin-top: 1rem; }
 .trip { display: grid; grid-template-columns: 150px 1fr auto; gap: 1.3rem; align-items: center; padding: 1rem; margin-bottom: 1rem; }
 .trip img { width: 150px; height: 115px; object-fit: cover; border-radius: 14px; }
-.trip h3 { font-family: var(--f-display); font-weight: 500; font-size: 1.45rem; line-height: 1.1; margin: .3rem 0; }
-.trip h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.trip h2 { font-family: var(--f-display); font-weight: 500; font-size: 1.45rem; line-height: 1.1; margin: .3rem 0; }
+.trip h2 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .trip p { color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
 .trip p span { display: inline-flex; align-items: center; gap: .3rem; }
 .trip__actions { display: grid; gap: .4rem; justify-items: end; }
@@ -528,7 +528,7 @@ body[data-solid-nav] main { padding-top: 5.2rem; }
 .place-hits__more a { color: var(--ink); }
 
 /* ---------- Nature map ---------- */
-:root { --k-waterfall: #3F7F99; --k-forest: #3E5241; --k-picnic: #C0703F; }
+:root { --k-waterfall: #306174; --k-forest: #3E5241; --k-picnic: #C0703F; --k-picnic-ink: #8A512D; }
 .nature-filters { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .6rem; }
 .nature-filters .tabs .ico { width: 18px; height: 18px; vertical-align: -4px; margin-right: .15rem; }
 .nature-count { color: var(--muted); font-size: .95rem; margin: 0 0 1.4rem; }
@@ -540,10 +540,11 @@ body[data-solid-nav] main { padding-top: 5.2rem; }
 .map-key { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .8rem 0 0; padding: 0; font-size: .82rem; color: var(--muted); }
 .map-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; vertical-align: -1px; }
 .k-waterfall { --k: var(--k-waterfall); } .k-forest { --k: var(--k-forest); } .k-picnic { --k: var(--k-picnic); }
+.place-card__txt small.k-picnic { color: var(--k-picnic-ink); }
 .map-key i { background: var(--k); }
 .place-peek .pill--waterfall { background: color-mix(in srgb, var(--k-waterfall) 14%, transparent); color: var(--k-waterfall); }
 .place-peek .pill--forest { background: color-mix(in srgb, var(--k-forest) 14%, transparent); color: var(--k-forest); }
-.place-peek .pill--picnic { background: color-mix(in srgb, var(--k-picnic) 16%, transparent); color: #9A5328; }
+.place-peek .pill--picnic { background: color-mix(in srgb, var(--k-picnic) 16%, transparent); color: var(--k-picnic-ink); }
 .place-peek__near { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .92rem; margin: -.2rem 0 .5rem; }
 .place-peek__near .ico { width: 16px; height: 16px; }
 .place-facts { margin: .6rem 0 0; padding-left: 1.1rem; font-size: .93rem; }

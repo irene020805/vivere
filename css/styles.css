@@ -20,7 +20,7 @@
   --terracotta: #B77B61;
   --stone: #D4D0C5;
   --charcoal: #343B35;
-  --muted: #5E665F;
+  --muted: #586059;
 
   --ink: var(--charcoal);
   --line: rgba(52, 59, 53, .14);
@@ -47,8 +47,8 @@ html {
 }
 html[data-theme="cream"]    { --bg: #F1E8DA; --accent: #526B55; --tint: #A9B9A0; }
 html[data-theme="forest"]   { --bg: #E3E8DB; --accent: #526B55; --tint: #A9B9A0; }
-html[data-theme="sea"]      { --bg: #DDEBE8; --accent: #4D7481; --tint: #A8C9C4; }
-html[data-theme="cafe"]     { --bg: #F4E7DC; --accent: #9A5E46; --tint: #DDB29C; }
+html[data-theme="sea"]      { --bg: #DDEBE8; --accent: #486C78; --tint: #A8C9C4; }
+html[data-theme="cafe"]     { --bg: #F4E7DC; --accent: #925943; --tint: #DDB29C; }
 html[data-theme="mountain"] { --bg: #E9E3D7; --accent: #5C655B; --tint: #D4D0C5; }
 
 /* ---------- Base ---------- */
@@ -167,6 +167,14 @@ h1, h2, h3, p, figure { margin: 0; }
 .nav__host:hover { text-decoration: underline; text-underline-offset: 4px; }
 .nav__toggle { display: none; background: none; border: 0; padding: .4rem; color: inherit; }
 .nav__toggle .ico { width: 28px; height: 28px; }
+/* a soft dark band and text shadow keep the see-through nav readable over bright hero photos */
+.nav::before {
+  content: ""; position: absolute; inset: 0 0 -3.5rem; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 24, 20, .46), rgba(20, 24, 20, .2) 62%, transparent);
+  transition: opacity .5s var(--ease);
+}
+.nav.is-scrolled::before { opacity: 0; }
+.nav:not(.is-scrolled) :is(.logo, .nav__links, .nav__host) { text-shadow: 0 1px 10px rgba(20, 24, 20, .35); }
 
 .nav.is-scrolled {
   background: color-mix(in srgb, var(--bg) 86%, transparent);
@@ -436,7 +444,7 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .chapter__num span {
   font-family: var(--f-display); font-size: 3.4rem; font-weight: 400; letter-spacing: 0; line-height: .8;
-  color: var(--tint);
+  color: color-mix(in srgb, var(--accent) 75%, var(--tint));
 }
 .chapter__num i { font-style: normal; opacity: .5; }
 .chapter__text .lead { margin: 1.4rem 0 1.6rem; }
@@ -550,7 +558,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .newsletter { display: flex; align-items: center; border: 1px solid rgba(243, 239, 229, .55); border-radius: 999px; padding: .25rem .25rem .25rem 1.1rem; }
 .newsletter input { background: transparent; border: 0; outline: none; width: 13rem; font-size: .92rem; color: var(--cream); }
 .newsletter input::placeholder { color: rgba(243, 239, 229, .8); }
-.newsletter:focus-within { border-color: var(--cream); }
+.newsletter:focus-within { border-color: var(--cream); box-shadow: 0 0 0 2px var(--cream); }
 .newsletter button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cream); color: var(--forest-deep); display: grid; place-items: center; }
 .newsletter__msg { min-height: 1.5rem; text-align: right; font-size: .9rem; margin-top: .5rem; }
 .footer__legal { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .85rem; opacity: .8; padding-top: .5rem; }
@@ -559,6 +567,8 @@ h1, h2, h3, p, figure { margin: 0; }
    REVEAL (gentle, respects reduced motion)
    ========================================================= */
 .js .reveal:not(.is-in) { opacity: 0; }
+/* never hide something a keyboard user has just tabbed to */
+.js .reveal:not(.is-in):focus-within { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; transition: none; }
@@ -716,7 +726,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .qd[aria-pressed="true"] { background: var(--charcoal); border-color: var(--charcoal); color: var(--cream); }
 .date-field { display: grid; gap: .35rem; font-size: .86rem; color: var(--muted); }
 .date-field input { border: 1px solid var(--line); border-radius: 12px; padding: .6rem .8rem; background: color-mix(in srgb, var(--bg) 60%, #fff); color: var(--charcoal); }
-.date-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.date-field input:focus, .date-field input:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .range input {
   --fill: 100%;
@@ -814,7 +824,7 @@ h1, h2, h3, p, figure { margin: 0; }
 @media (max-width: 640px) {
   .results__bar { flex-direction: column; gap: 1rem; }
   .results__tools { width: 100%; justify-content: space-between; }
-  .sort span { display: none; }
+  .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .search__field--date { border-top: 1px solid var(--line); }
 }
 .count-badge[hidden] { display: none; }
